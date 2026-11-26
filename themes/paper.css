@@ -1,0 +1,104 @@
+/* Style "paper" — editorial minimalism: warm paper, serif headings, hairline rules, no shadows. */
+
+html[data-sk-style="paper"] {
+  --sk-font: "Segoe UI", system-ui, "Microsoft YaHei UI", "PingFang SC", sans-serif;
+  --sk-font-display: "Iowan Old Style", "Palatino Linotype", Georgia, "Noto Serif SC", "Source Han Serif SC", "STSong", "SimSun", serif;
+  --sk-font-label: "Palatino Linotype", Georgia, "Noto Serif SC", "SimSun", serif;
+
+  --sk-bg: #f6f1e6;
+  --sk-page-bg: #f6f1e6;
+  --sk-surface: #fffcf5;
+  --sk-surface-2: #f1ebde;
+  --sk-hover: #f3ecdd;
+  --sk-text: #2a2520;
+  --sk-muted: #6b6155;
+  --sk-faint: #9b8f80;
+  --sk-border: #ddd3c1;
+
+  --sk-accent: #9b3a2b;
+  --sk-accent-weak: #f3e2db;
+  --sk-on-accent: #fffaf2;
+  --sk-danger: #a52a1e;
+  --sk-danger-weak: #f5e0da;
+  --sk-warn: #8a5a12;
+  --sk-warn-weak: #f3e6cc;
+  --sk-ok: #3d6b3a;
+  --sk-ok-weak: #e3ecd9;
+
+  --sk-radius: 3px;
+  --sk-radius-sm: 2px;
+  --sk-shadow: none;
+  --sk-shadow-lg: 0 20px 50px -20px rgba(60, 45, 25, 0.35);
+  --sk-scrim: rgba(42, 37, 32, 0.25);
+}
+@media (prefers-color-scheme: dark) {
+  html[data-sk-style="paper"] {
+    --sk-bg: #1c1a16;
+    --sk-page-bg: #1c1a16;
+    --sk-surface: #23201b;
+    --sk-surface-2: #2a2620;
+    --sk-hover: #2c2821;
+    --sk-text: #ece4d6;
+    --sk-muted: #b3a894;
+    --sk-faint: #857b6a;
+    --sk-border: #3b352c;
+    --sk-accent: #e08a6f;
+    --sk-accent-weak: #3a2621;
+    --sk-on-accent: #1c1a16;
+    --sk-danger: #ef8b78;
+    --sk-danger-weak: #3a221d;
+    --sk-warn: #e0b46a;
+    --sk-warn-weak: #382c18;
+    --sk-ok: #9ccb8c;
+    --sk-ok-weak: #22301e;
+    --sk-scrim: rgba(0, 0, 0, 0.45);
+  }
+}
+
+/* ---- Canvas pages ---- */
+html[data-sk-style="paper"] body { background: #faf6ee; }
+html[data-sk-style="paper"] .ic-app-header { background: #2a2520; }
+html[data-sk-style="paper"] #content h1,
+html[data-sk-style="paper"] #content h2,
+html[data-sk-style="paper"] .ig-header .name {
+  font-family: "Iowan Old Style", "Palatino Linotype", Georgia, "Noto Serif SC", "SimSun", serif;
+}
+html[data-sk-style="paper"] .context_module,
+html[data-sk-style="paper"] .item-group-condensed {
+  border: 0 !important;
+  border-top: 2px solid #2a2520 !important;
+  border-radius: 0;
+  background: transparent;
+}
+html[data-sk-style="paper"] .context_module .ig-header,
+html[data-sk-style="paper"] .item-group-condensed .ig-header {
+  background: transparent;
+  border: 0;
+}
+html[data-sk-style="paper"] .context_module .ig-row { background: transparent; border-color: #e6dccb; }
+html[data-sk-style="paper"] #section-tabs a.active { border-left-color: #9b3a2b !important; color: #9b3a2b !important; }
+
+/* ---- sketchLMS components ---- */
+:host-context(html[data-sk-style="paper"]) .home { max-width: 1160px; }
+:host-context(html[data-sk-style="paper"]) .hello { border-bottom: 2px solid var(--sk-text); padding-bottom: 14px; margin-bottom: 24px; }
+:host-context(html[data-sk-style="paper"]) .hello h1 { font-weight: 500; font-size: 34px; letter-spacing: -0.01em; }
+:host-context(html[data-sk-style="paper"]) .hello .date { font-family: var(--sk-font-label); font-style: italic; }
+:host-context(html[data-sk-style="paper"]) .card { border-width: 0; border-top: 1px solid var(--sk-text); background: transparent; }
+:host-context(html[data-sk-style="paper"]) .card-h { padding-left: 4px; padding-right: 4px; }
+:host-context(html[data-sk-style="paper"]) .card-h h2 {
+  font-variant: small-caps; text-transform: lowercase; font-size: 16px; font-weight: 600; letter-spacing: 0.08em; color: var(--sk-text);
+}
+:host-context(html[data-sk-style="paper"]) .rows,
+:host-context(html[data-sk-style="paper"]) .list,
+:host-context(html[data-sk-style="paper"]) .courses { padding-left: 0; padding-right: 0; }
+:host-context(html[data-sk-style="paper"]) .row,
+:host-context(html[data-sk-style="paper"]) .item { border-bottom: 1px solid var(--sk-border); border-radius: 0; }
+:host-context(html[data-sk-style="paper"]) .group-h { font-family: var(--sk-font-label); font-style: italic; font-size: 13px; font-weight: 500; }
+:host-context(html[data-sk-style="paper"]) .pill { border-radius: 2px; background: transparent; border: 1px solid currentColor; font-weight: 500; }
+:host-context(html[data-sk-style="paper"]) .chip { border-radius: 2px; background: transparent; }
+:host-context(html[data-sk-style="paper"]) .score,
+:host-context(html[data-sk-style="paper"]) .grade-val { font-family: var(--sk-font-display); font-weight: 500; }
+:host-context(html[data-sk-style="paper"]) .mod-bar { box-shadow: none; }
+:host-context(html[data-sk-style="paper"]) .drawer h2 { font-weight: 500; font-size: 24px; }
+:host-context(html[data-sk-style="paper"]) .rich { font-family: var(--sk-font-display); font-size: 16px; line-height: 1.7; }
+:host-context(html[data-sk-style="paper"]) .toast { border-radius: 2px; }

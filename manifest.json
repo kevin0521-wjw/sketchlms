@@ -1,0 +1,98 @@
+{
+  "manifest_version": 3,
+  "name": "sketchLMS",
+  "version": "0.6.0",
+  "minimum_chrome_version": "111",
+  "description": "Makes Canvas (UCSB, UTS College) faster and easier: one-screen home (what's due, grades, announcements), Ctrl+K quick jump, quick-look drawer, cached pages, instant Back, and switchable visual styles.",
+  "permissions": [
+    "declarativeNetRequest",
+    "storage",
+    "browsingData",
+    "webRequest"
+  ],
+  "host_permissions": [
+    "https://ucsb.instructure.com/*",
+    "https://canvas.utscollege.edu.au/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://ucsb.instructure.com/*",
+        "https://canvas.utscollege.edu.au/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://ucsb.instructure.com/*",
+        "https://canvas.utscollege.edu.au/*"
+      ],
+      "js": [
+        "page.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://ucsb.instructure.com/*",
+        "https://canvas.utscollege.edu.au/*"
+      ],
+      "css": [
+        "themes/base.css",
+        "themes/clean.css",
+        "themes/glass.css",
+        "themes/brutal.css",
+        "themes/soft.css",
+        "themes/paper.css",
+        "themes/terminal.css"
+      ],
+      "js": [
+        "ui/core.js",
+        "ui/peek.js",
+        "ui/dashboard.js",
+        "ui/palette.js",
+        "ui/modules.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "sketchLMS",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "ui/ui.css",
+        "themes/clean.css",
+        "themes/glass.css",
+        "themes/brutal.css",
+        "themes/soft.css",
+        "themes/paper.css",
+        "themes/terminal.css"
+      ],
+      "matches": [
+        "https://ucsb.instructure.com/*",
+        "https://canvas.utscollege.edu.au/*"
+      ]
+    }
+  ]
+}

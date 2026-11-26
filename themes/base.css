@@ -1,0 +1,124 @@
+/* sketchLMS design tokens.
+ * Every sketchLMS component reads ONLY these custom properties, so a new visual style
+ * ("glassmorphism", "brutalism", …) is just another block that redefines them under
+ * html[data-sk-style="<name>"], plus optional Canvas restyling scoped to that same selector.
+ */
+html {
+  --sk-font: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "PingFang SC", "Microsoft YaHei UI", sans-serif;
+  --sk-font-display: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, "PingFang SC", "Microsoft YaHei UI", sans-serif;
+
+  --sk-bg: #f4f5f7;
+  --sk-surface: #ffffff;
+  --sk-surface-2: #f1f3f6;
+  --sk-hover: #eef1f5;
+  --sk-text: #1b2130;
+  --sk-muted: #5f6b7c;
+  --sk-faint: #929bab;
+  --sk-border: #e3e6eb;
+
+  --sk-accent: #2563d9;
+  --sk-accent-weak: #e7effc;
+  --sk-on-accent: #ffffff;
+  --sk-danger: #c8321f;
+  --sk-danger-weak: #fdeceb;
+  --sk-warn: #a75a00;
+  --sk-warn-weak: #fff3e0;
+  --sk-ok: #157a55;
+  --sk-ok-weak: #e4f5ed;
+
+  --sk-radius: 14px;
+  --sk-radius-sm: 8px;
+  --sk-border-w: 1px;
+  --sk-shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 1px 3px rgba(16, 24, 40, 0.06);
+  --sk-shadow-lg: 0 24px 48px -12px rgba(16, 24, 40, 0.28);
+  --sk-backdrop: none;          /* e.g. blur(16px) for glass styles */
+  --sk-scrim: rgba(15, 20, 30, 0.32);
+
+  /* Derived slots a style may override (defaults follow the tokens above). */
+  --sk-page-bg: var(--sk-bg);           /* page behind the home; may be a gradient */
+  --sk-card-bg: var(--sk-surface);      /* home cards, modules toolbar */
+  --sk-overlay-bg: var(--sk-surface);   /* drawer, palette, menus */
+  --sk-font-label: var(--sk-font);      /* small uppercase labels */
+}
+
+@media (prefers-color-scheme: dark) {
+  html {
+    --sk-bg: #0f1218;
+    --sk-surface: #171b23;
+    --sk-surface-2: #1e232d;
+    --sk-hover: #232936;
+    --sk-text: #e6e9ef;
+    --sk-muted: #9aa4b5;
+    --sk-faint: #6d7789;
+    --sk-border: #2a303c;
+
+    --sk-accent: #6f9ff5;
+    --sk-accent-weak: #1c2a45;
+    --sk-on-accent: #0b1020;
+    --sk-danger: #f2735f;
+    --sk-danger-weak: #3a1c19;
+    --sk-warn: #f0a44a;
+    --sk-warn-weak: #3a2a14;
+    --sk-ok: #4cc493;
+    --sk-ok-weak: #15332a;
+
+    --sk-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --sk-shadow-lg: 0 24px 48px -12px rgba(0, 0, 0, 0.6);
+    --sk-scrim: rgba(0, 0, 0, 0.5);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * Dashboard: when the sketchLMS home is on, hide Canvas's own dashboard pieces
+ * and give the page our background.
+ * ------------------------------------------------------------------------- */
+html.sk-home-on #dashboard_header_container,
+html.sk-home-on #DashboardCard_Container,
+html.sk-home-on #dashboard-planner,
+html.sk-home-on #dashboard-planner-header,
+html.sk-home-on #dashboard-planner-header-aux,
+html.sk-home-on #dashboard-activity,
+html.sk-home-on #right-side-wrapper {
+  display: none !important;
+}
+html.sk-home-on body {
+  background: var(--sk-page-bg) !important;
+  background-attachment: fixed !important;
+}
+html.sk-home-on #wrapper,
+html.sk-home-on #main,
+html.sk-home-on #not_right_side,
+html.sk-home-on #content-wrapper,
+html.sk-home-on #content {
+  background: transparent !important;
+}
+html.sk-home-on #content-wrapper {
+  max-width: none !important;
+}
+html.sk-home-on #content {
+  padding: 0 !important;
+}
+
+/* Search entry we add to Canvas's left navigation */
+#sk-nav-search .menu-item__text kbd {
+  display: block;
+  font: 600 10px/1.4 var(--sk-font);
+  opacity: 0.7;
+  margin-top: 2px;
+}
+
+/* Our shadow hosts should never inherit Canvas layout quirks */
+.sk-host {
+  all: initial;
+  display: block;
+}
+
+/* ---------------------------------------------------------------------------
+ * Modules page helpers (classes toggled by ui/modules.js)
+ * ------------------------------------------------------------------------- */
+html.sk-filtering #context_modules .context_module .content { display: block !important; }
+#context_modules .sk-hide { display: none !important; }
+html.sk-hide-done #context_modules .context_module_item.sk-done { display: none !important; }
+#context_modules .context_module_item.sk-flash { animation: sk-flash 1.6s ease-out; }
+@keyframes sk-flash { 0%, 40% { background: var(--sk-accent-weak); } 100% { background: transparent; } }
+#sk-modbar { margin-bottom: 4px; }

@@ -1,0 +1,115 @@
+/* Style "glass" — glassmorphism: frosted translucent panels over a soft colour mesh. */
+
+html[data-sk-style="glass"] {
+  --sk-bg: #eef0fb;
+  --sk-page-bg:
+    radial-gradient(at 10% 15%, #cbbcff 0, transparent 45%),
+    radial-gradient(at 88% 8%, #93dcf5 0, transparent 42%),
+    radial-gradient(at 72% 88%, #ffc4dc 0, transparent 46%),
+    radial-gradient(at 18% 92%, #b9f0d8 0, transparent 40%),
+    #eef0fb;
+  --sk-surface: rgba(255, 255, 255, 0.62);
+  --sk-surface-2: rgba(255, 255, 255, 0.45);
+  --sk-hover: rgba(255, 255, 255, 0.6);
+  --sk-text: #1a1c2e;
+  --sk-muted: #4b5070;
+  --sk-faint: #7c81a3;
+  --sk-border: rgba(255, 255, 255, 0.78);
+
+  --sk-accent: #5546d6;
+  --sk-accent-weak: rgba(85, 70, 214, 0.13);
+  --sk-danger-weak: rgba(200, 50, 31, 0.12);
+  --sk-warn-weak: rgba(167, 90, 0, 0.12);
+  --sk-ok-weak: rgba(21, 122, 85, 0.12);
+
+  --sk-card-bg: rgba(255, 255, 255, 0.48);
+  --sk-overlay-bg: rgba(255, 255, 255, 0.8);
+  --sk-backdrop: blur(22px) saturate(170%);
+  --sk-radius: 22px;
+  --sk-radius-sm: 12px;
+  --sk-shadow: 0 8px 32px rgba(70, 60, 140, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  --sk-shadow-lg: 0 30px 60px -12px rgba(50, 40, 120, 0.35);
+  --sk-scrim: rgba(40, 36, 90, 0.16);
+}
+@media (prefers-color-scheme: dark) {
+  html[data-sk-style="glass"] {
+    --sk-bg: #0c0f1c;
+    --sk-page-bg:
+      radial-gradient(at 10% 15%, #3a2a80 0, transparent 45%),
+      radial-gradient(at 88% 8%, #0e4d68 0, transparent 42%),
+      radial-gradient(at 72% 88%, #6a1e4c 0, transparent 46%),
+      radial-gradient(at 18% 92%, #124a3a 0, transparent 40%),
+      #0c0f1c;
+    --sk-surface: rgba(34, 38, 60, 0.6);
+    --sk-surface-2: rgba(255, 255, 255, 0.06);
+    --sk-hover: rgba(255, 255, 255, 0.08);
+    --sk-text: #eef0ff;
+    --sk-muted: #a9aed2;
+    --sk-faint: #7b81a8;
+    --sk-border: rgba(255, 255, 255, 0.12);
+    --sk-accent: #a99cff;
+    --sk-accent-weak: rgba(169, 156, 255, 0.18);
+    --sk-on-accent: #15112f;
+    --sk-card-bg: rgba(24, 28, 48, 0.45);
+    --sk-overlay-bg: rgba(24, 28, 48, 0.82);
+    --sk-shadow: 0 8px 32px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    --sk-scrim: rgba(0, 0, 0, 0.35);
+  }
+}
+
+/* ---- Canvas pages (kept light; Canvas content itself isn't recoloured) ---- */
+html[data-sk-style="glass"] body {
+  background:
+    radial-gradient(at 10% 15%, #e3daff 0, transparent 45%),
+    radial-gradient(at 88% 8%, #d0f0fb 0, transparent 42%),
+    radial-gradient(at 72% 88%, #ffe0ec 0, transparent 46%),
+    #f4f5fc;
+  background-attachment: fixed;
+}
+html[data-sk-style="glass"] #wrapper,
+html[data-sk-style="glass"] #main,
+html[data-sk-style="glass"] #not_right_side,
+html[data-sk-style="glass"] #content-wrapper,
+html[data-sk-style="glass"] #right-side-wrapper,
+html[data-sk-style="glass"] .ic-Layout-contentMain {
+  background: transparent;
+}
+html[data-sk-style="glass"] .ic-app-header {
+  background: rgba(36, 30, 92, 0.82);
+  backdrop-filter: blur(20px) saturate(160%);
+}
+html[data-sk-style="glass"] .context_module,
+html[data-sk-style="glass"] .item-group-condensed {
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.85) !important;
+  border-radius: 18px;
+  box-shadow: 0 8px 28px rgba(70, 60, 140, 0.1);
+  overflow: hidden;
+}
+html[data-sk-style="glass"] .context_module .ig-header,
+html[data-sk-style="glass"] .item-group-condensed .ig-header {
+  background: rgba(255, 255, 255, 0.55);
+}
+html[data-sk-style="glass"] #section-tabs a.active {
+  background: rgba(85, 70, 214, 0.12);
+  border-radius: 10px;
+}
+
+/* ---- sketchLMS components ---- */
+:host-context(html[data-sk-style="glass"]) .hello h1 {
+  background: linear-gradient(90deg, #4b3cc9, #1d8fb8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+:host-context(html[data-sk-style="glass"]) .pill { backdrop-filter: blur(10px); }
+:host-context(html[data-sk-style="glass"]) .btn.primary { background: linear-gradient(135deg, #6b5cf0, #3f8fe0); }
+:host-context(html[data-sk-style="glass"]) .row:hover,
+:host-context(html[data-sk-style="glass"]) .item:hover,
+:host-context(html[data-sk-style="glass"]) .course:hover {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.7);
+}
+@media (prefers-color-scheme: dark) {
+  :host-context(html[data-sk-style="glass"]) .hello h1 { background-image: linear-gradient(90deg, #c4b8ff, #7fd6f2); }
+}

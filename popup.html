@@ -1,0 +1,98 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    :root { --bg: #fff; --fg: #1f2328; --muted: #656d76; --line: #d0d7de; --good: #1a7f37; --ok: #9a6700; --bad: #cf222e; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #0d1117; --fg: #e6edf3; --muted: #8d96a0; --line: #30363d; --good: #3fb950; --ok: #d29922; --bad: #f85149; }
+    }
+    body { margin: 0; padding: 12px 14px; width: 340px; background: var(--bg); color: var(--fg);
+           font: 13px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; }
+    h1 { font-size: 14px; margin: 0 0 8px; }
+    h2 { font-size: 12px; margin: 12px 0 4px; color: var(--muted); font-weight: 600; }
+    .row { display: flex; align-items: center; gap: 8px; }
+    select, button { font: inherit; color: var(--fg); background: var(--bg);
+                     border: 1px solid var(--line); border-radius: 6px; padding: 3px 8px; }
+    button { cursor: pointer; color: var(--muted); }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .stat { border: 1px solid var(--line); border-radius: 6px; padding: 6px 2px; text-align: center; }
+    .stat b { display: block; font-size: 17px; font-variant-numeric: tabular-nums; }
+    .stat span { color: var(--muted); font-size: 11px; }
+    ul { list-style: none; margin: 0; padding: 0; max-height: 220px; overflow-y: auto; }
+    li { border-top: 1px solid var(--line); padding: 4px 0; }
+    .mode { font-weight: 600; }
+    .prerender, .bfcache { color: var(--good); }
+    .network { color: var(--bad); }
+    .path, .why { color: var(--muted); word-break: break-all; }
+    .why { font-size: 11px; }
+    .note { color: var(--muted); font-size: 11px; margin-top: 4px; }
+    .toggles { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 10px; }
+    .toggles label { display: flex; align-items: center; gap: 6px; }
+    .grid2 { display: grid; grid-template-columns: auto 1fr; gap: 6px 8px; align-items: center; margin-top: 8px; }
+    .grid2 select { width: 100%; }
+  </style>
+</head>
+<body>
+  <h1>sketchLMS</h1>
+  <h2 style="margin-top:4px">Features</h2>
+  <div class="toggles">
+    <label><input type="checkbox" data-feature="home"> Home dashboard</label>
+    <label><input type="checkbox" data-feature="palette"> Quick jump (Ctrl K)</label>
+    <label><input type="checkbox" data-feature="peek"> Quick look drawer</label>
+    <label><input type="checkbox" data-feature="modules"> Modules tools</label>
+  </div>
+  <div class="grid2">
+    <label for="style">Style</label>
+    <select id="style">
+      <option value="clean">Clean</option>
+      <option value="glass">Glassmorphism</option>
+      <option value="brutal">Neo-brutalism</option>
+      <option value="soft">Neumorphism</option>
+      <option value="paper">Paper (minimal)</option>
+      <option value="terminal">Terminal</option>
+      <option value="canvas">Canvas original</option>
+    </select>
+    <label for="lang">Language</label>
+    <select id="lang">
+      <option value="auto">Same as Canvas</option>
+      <option value="en">English</option>
+      <option value="zh">中文</option>
+    </select>
+  </div>
+  <div class="note">Style switches instantly (also from the 🎨 button on Home, or Ctrl K → "style"). Other changes apply when you reload the Canvas tab.</div>
+
+  <h2>Speed</h2>
+  <div class="row">
+    <label for="ttl">Keep Canvas data cached for</label>
+    <select id="ttl">
+      <option value="0">Off (Back/Forward only)</option>
+      <option value="2">2 min</option>
+      <option value="5">5 min</option>
+      <option value="10">10 min</option>
+      <option value="30">30 min</option>
+      <option value="60">1 hour</option>
+    </select>
+  </div>
+  <div class="row" style="margin-top:6px">
+    <button id="flush">Clear cache now</button>
+    <span id="flushed" class="note"></span>
+  </div>
+  <div class="note">The cache also clears itself whenever you change something (submit, post, mark done…).</div>
+
+  <h2>Last 24 hours</h2>
+  <div class="stats">
+    <div class="stat"><b id="instant">–</b><span>instant</span></div>
+    <div class="stat"><b id="cached">–</b><span>data cached</span></div>
+    <div class="stat"><b id="slow">–</b><span>full loads</span></div>
+    <div class="stat"><b id="avg">–</b><span>avg full</span></div>
+  </div>
+
+  <h2>Recent pages</h2>
+  <ul id="log"></ul>
+  <h2>Recent cache clears</h2>
+  <ul id="flushes"></ul>
+  <button id="clear" style="margin-top:8px">Clear log</button>
+  <script src="popup.js"></script>
+</body>
+</html>

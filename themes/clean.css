@@ -1,0 +1,14 @@
+/* Style "clean" — the default: base tokens, light-touch polish of Canvas itself.
+ * Every style file is injected into the page (manifest) AND into each sketchLMS shadow root,
+ * so it can hold page rules (html[data-sk-style=…] …) and component rules (:host-context(…) …). */
+
+html[data-sk-style="clean"] .ic-app-header {
+  background: #13294b; /* UCSB navy, slightly deeper */
+}
+html[data-sk-style="clean"] .context_module {
+  border-radius: var(--sk-radius-sm);
+  overflow: hidden;
+}
+html[data-sk-style="clean"] .ig-header {
+  border-radius: var(--sk-radius-sm) var(--sk-radius-sm) 0 0;
+}

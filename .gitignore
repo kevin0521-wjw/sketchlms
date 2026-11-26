@@ -1,0 +1,20 @@
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+
+# Packaged extension builds and signing keys
+*.zip
+*.crx
+*.pem
+dist/
+build/
+
+# Node - only used for ad-hoc linting; the extension itself has no deps
+node_modules/
+package-lock.json

@@ -1,0 +1,105 @@
+/* Style "soft" — neumorphism: everything is the same matte material, shaped by light and shadow. */
+
+html[data-sk-style="soft"] {
+  --nm-hi: #ffffff;
+  --nm-lo: #c3cad6;
+  --sk-bg: #e6eaf0;
+  --sk-page-bg: #e6eaf0;
+  --sk-surface: #e6eaf0;
+  --sk-surface-2: #e6eaf0;
+  --sk-hover: #eef1f5;
+  --sk-text: #2c3445;
+  --sk-muted: #5f6a80;
+  --sk-faint: #8b95a8;
+  --sk-border: transparent;
+
+  --sk-accent: #4f5ff0;
+  --sk-accent-weak: #dfe3fb;
+  --sk-on-accent: #ffffff;
+  --sk-danger-weak: #f3dedd;
+  --sk-warn-weak: #f1e5d3;
+  --sk-ok-weak: #d8ece4;
+
+  --sk-radius: 22px;
+  --sk-radius-sm: 14px;
+  --sk-border-w: 0px;
+  --sk-shadow: 8px 8px 18px var(--nm-lo), -8px -8px 18px var(--nm-hi);
+  --sk-shadow-lg: 14px 14px 30px var(--nm-lo), -10px -10px 26px var(--nm-hi);
+  --nm-in: inset 4px 4px 8px var(--nm-lo), inset -4px -4px 8px var(--nm-hi);
+  --nm-out-sm: 4px 4px 9px var(--nm-lo), -4px -4px 9px var(--nm-hi);
+  --sk-scrim: rgba(120, 130, 150, 0.25);
+}
+@media (prefers-color-scheme: dark) {
+  html[data-sk-style="soft"] {
+    --nm-hi: #313641;
+    --nm-lo: #15181d;
+    --sk-bg: #23272f;
+    --sk-page-bg: #23272f;
+    --sk-surface: #23272f;
+    --sk-surface-2: #23272f;
+    --sk-hover: #282d36;
+    --sk-text: #e3e7ee;
+    --sk-muted: #9aa3b4;
+    --sk-faint: #6f7889;
+    --sk-accent: #8c97ff;
+    --sk-accent-weak: #2c3150;
+    --sk-on-accent: #10132a;
+    --sk-danger-weak: #3a2526;
+    --sk-warn-weak: #3a3022;
+    --sk-ok-weak: #1f3530;
+    --sk-scrim: rgba(0, 0, 0, 0.4);
+  }
+}
+
+/* ---- Canvas pages ---- */
+html[data-sk-style="soft"] body { background: #eceff4; }
+html[data-sk-style="soft"] .ic-app-header { background: #3a4256; }
+html[data-sk-style="soft"] .context_module,
+html[data-sk-style="soft"] .item-group-condensed {
+  background: #eceff4;
+  border: 0 !important;
+  border-radius: 20px;
+  box-shadow: 8px 8px 18px #c9cfda, -8px -8px 18px #ffffff;
+  overflow: hidden;
+  margin-bottom: 26px;
+}
+html[data-sk-style="soft"] .context_module .ig-header,
+html[data-sk-style="soft"] .item-group-condensed .ig-header {
+  background: #eceff4;
+  border: 0;
+}
+html[data-sk-style="soft"] .context_module .ig-row,
+html[data-sk-style="soft"] .item-group-condensed .ig-row { background: transparent; }
+html[data-sk-style="soft"] #section-tabs a.active {
+  border-radius: 12px;
+  box-shadow: inset 3px 3px 7px #c9cfda, inset -3px -3px 7px #ffffff;
+  border-left-color: transparent !important;
+}
+
+/* ---- sketchLMS components ---- */
+:host-context(html[data-sk-style="soft"]) .pill { box-shadow: var(--nm-in); }
+:host-context(html[data-sk-style="soft"]) .chip,
+:host-context(html[data-sk-style="soft"]) .btn,
+:host-context(html[data-sk-style="soft"]) .icon-btn { box-shadow: var(--nm-out-sm); }
+:host-context(html[data-sk-style="soft"]) .chip:hover,
+:host-context(html[data-sk-style="soft"]) .btn:hover,
+:host-context(html[data-sk-style="soft"]) .icon-btn:hover { box-shadow: var(--nm-in); background: var(--sk-surface); }
+:host-context(html[data-sk-style="soft"]) .btn.primary { box-shadow: var(--nm-out-sm); }
+:host-context(html[data-sk-style="soft"]) .row:hover,
+:host-context(html[data-sk-style="soft"]) .item:hover,
+:host-context(html[data-sk-style="soft"]) .course:hover,
+:host-context(html[data-sk-style="soft"]) .menu-item:hover,
+:host-context(html[data-sk-style="soft"]) .result.sel { background: var(--sk-surface); box-shadow: var(--nm-in); }
+:host-context(html[data-sk-style="soft"]) .fact,
+:host-context(html[data-sk-style="soft"]) .comment { box-shadow: var(--nm-in); }
+:host-context(html[data-sk-style="soft"]) .card-h h2 { letter-spacing: 0.08em; }
+:host-context(html[data-sk-style="soft"]) .rows,
+:host-context(html[data-sk-style="soft"]) .list { padding: 0 12px 12px; }
+:host-context(html[data-sk-style="soft"]) .row .bar { border-radius: 4px; box-shadow: var(--nm-out-sm); }
+:host-context(html[data-sk-style="soft"]) .palette .q { border-bottom: 0; }
+:host-context(html[data-sk-style="soft"]) .palette .hint { border-top: 0; }
+:host-context(html[data-sk-style="soft"]) .drawer-h,
+:host-context(html[data-sk-style="soft"]) .facts { border-bottom: 0; }
+:host-context(html[data-sk-style="soft"]) .drawer-f { border-top: 0; }
+:host-context(html[data-sk-style="soft"]) .mod-bar ::slotted(input) { box-shadow: var(--nm-in) !important; background: var(--sk-surface) !important; }
+:host-context(html[data-sk-style="soft"]) .toast { box-shadow: var(--sk-shadow); }
